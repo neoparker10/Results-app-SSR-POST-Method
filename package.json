@@ -1,0 +1,14 @@
+{
+  "name": "results-app-ssr-post",
+  "version": "1.0.0",
+  "description": "Student results with SSR using POST method",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ejs": "^3.1.9",
+    "sqlite3": "^5.1.6"
+  }
+}

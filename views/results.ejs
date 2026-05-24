@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Results (SSR + POST)</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .method-badge {
+      background: #4c9aff;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: inline-block;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #007bff;
+      padding: 12px;
+      margin: 20px 0;
+      font-size: 14px;
+      border-radius: 4px;
+    }
+    .info-box code {
+      background: #d4e6ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>
+      📘 Student Results – SSR Mode 
+      <span class="method-badge">USING POST METHOD</span>
+    </h1>
+    
+    <div class="info-box">
+      💡 <strong>Notice:</strong> This form uses <code>method="POST"</code>. 
+      When you submit, the roll number is sent in the request body, not in the URL. 
+      Check your browser's address bar – it stays as <code>/results</code>!
+    </div>
+    
+    <!-- Search Form with POST method -->
+    <form action="/results" method="POST" class="search-form">
+      <label for="roll">Roll Number:</label>
+      <input 
+        type="number" 
+        id="roll" 
+        name="roll" 
+        value="<%= lastRoll %>" 
+        placeholder="e.g., 101, 102, or 103" 
+        required
+      >
+      <button type="submit">Get Result (POST Request)</button>
+    </form>
+
+    <!-- Debug Info (for learning) -->
+    <div class="info-box" style="background: #f0f0f0; border-left-color: #666;">
+      🔍 <strong>How this works:</strong><br>
+      • The form sends a <strong>POST</strong> request to <code>/results</code><br>
+      • Server reads <code>req.body.roll</code> (not <code>req.query.roll</code>)<br>
+      • The URL stays as <code>/results</code> – no query parameters<br>
+      • Refresh the page after submitting and see what happens!
+    </div>
+
+    <!-- Error Message -->
+    <% if (error) { %>
+      <div class="error-message">
+        ⚠️ <%= error %>
+      </div>
+    <% } %>
+
+    <!-- Result Display (only when student exists) -->
+    <% if (student) { %>
+      <div class="result-card">
+        <h2>Result for <%= student.name %> (Roll No: <%= student.rollNumber %>)</h2>
+        <table>
+          <thead>
+            <tr><th>Subject</th><th>Marks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>English</td><td><%= student.subjects.english %></td></tr>
+            <tr><td>Urdu</td><td><%= student.subjects.urdu %></td></tr>
+            <tr><td>Spanish</td><td><%= student.subjects.spanish %></td></tr>
+            <tr><td><strong>Total</strong></td><td><strong><%= student.total %> / 300</strong></td></tr>
+            <tr><td><strong>Percentage</strong></td><td><strong><%= student.percentage %>%</strong></td></tr>
+          </tbody>
+        </table>
+        
+        <div class="info-box" style="margin-top: 15px; background: #d4edda; border-left-color: #28a745;">
+          ✅ <strong>Data received via POST!</strong> The roll number (<%= student.rollNumber %>) 
+          was sent in the request body, not in the URL.
+        </div>
+      </div>
+    <% } else if (!error) { %>
+      <div class="placeholder">
+        🔍 Enter a roll number (101, 102, or 103) and click "Get Result".<br>
+        <small>The form will send a POST request to the server.</small>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
